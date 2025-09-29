@@ -1,0 +1,141 @@
+** start of index.html **
+
+<!DOCTYPE html>
+  <html>
+    <head>
+      <meta charset = "UTF-8">
+      <title>Telephone Number Validator Project</title>
+      <link rel ="stylesheet" href="styles.css">
+    </head>
+    <body>
+      <h1>Telephone Number Validator</h1>
+      <fieldset>
+        <legend>Enter a Phone Number:</legend>
+        <input id="user-input" placeholder="Enter number here...">
+        <div>
+          <button id="check-btn">Check</button>
+          <button id="clear-btn">Clear</button>
+        </div>
+        <div id="results-div"></div>
+      <script src = "script.js"></script>
+    </body>
+  </html>
+
+** end of index.html **
+
+** start of script.js **
+
+const input = document.getElementById("user-input");
+const check = document.getElementById("check-btn");
+const clear = document.getElementById("clear-btn");
+const result = document.getElementById("results-div");
+
+const validTelephone = [
+  /^1 ([0-9]{3})\-([0-9]{3})\-([0-9]{4})$/,
+  /^1 \(([0-9]{3})\) ([0-9]{3})\-([0-9]{4})$/,
+  /^1\(([0-9]{3})\)([0-9]{3})\-([0-9]{4})$/,
+  /^1 ([0-9]{3}) ([0-9]{3}) ([0-9]{4})$/,
+  /^([0-9]{10})$/,
+  /^([0-9]{3})\-([0-9]{3})\-([0-9]{4})$/,
+  /^\(([0-9]{3})\)([0-9]{3})\-([0-9]{4})$/
+];
+
+function validatePhone() {
+  const phone = input.value.trim();
+  if (phone === "") {
+    alert("Please provide a phone number.");
+    return;
+  }
+
+  let isValid = false;
+  for (let i = 0; i < validTelephone.length; i++) {
+    if (phone.match(validTelephone[i])) {
+      result.style.display = "block";
+      result.textContent += `Valid US Number: ${phone}\n`;
+      input.value = "";
+      isValid = true;
+      break;
+    }
+  }
+
+  if (!isValid) {
+    result.style.display = "block";
+    result.textContent += `Invalid US Number: ${phone}\n`;
+    input.value = "";
+  }
+
+  result.scrollTop = result.scrollHeight;
+}
+
+check.addEventListener("click", validatePhone);
+
+input.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    validatePhone();
+  }
+});
+
+clear.addEventListener("click", () => {
+  input.value = "";
+  result.textContent = "";
+  result.style.display = "none";
+});
+
+** end of script.js **
+
+** start of styles.css **
+
+body {
+  font-family: "Courier New";
+  margin: 40px;
+  background-color: #2B0071;
+  color: #DBE9F4;
+  text-align: center;
+}
+
+fieldset {
+  border: 2px solid #ccc;
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: #2B0071;
+  height: 200px;
+  width: 200px;
+  margin: auto;
+  overflow-y: auto;
+}
+
+input {
+  padding: 8px;
+  font-size: 16px;
+  width: 200px;
+  background-color: #9457EB;
+  color: #DBE9F4;
+  font-family: "Courier New";
+  font-weight: bold;
+}
+
+button {
+  padding: 8px 16px;
+  font-size: 16px;
+  margin-left: 10px;
+  cursor: pointer;
+  margin-top: 10px;
+  margin-bottom: -10px;
+  background-color: #9457EB;
+  color: #DBE9F4;
+  font-family: "Courier New";
+  font-weight: bold;
+}
+
+#results-div {
+  white-space: pre-line;
+  display: hide;
+  font-weight: bold;
+  font-size: 18px;
+  margin-top: 30px;
+  font-family: "Courier New";
+  background-color: #2B0071
+}
+
+** end of styles.css **
+
